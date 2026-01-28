@@ -1,0 +1,5 @@
+{
+  "name": "VBMind",
+  "description": "An offline-first productivity app combining smart notes, SRS flashcards, and habit tracking.",
+  "requestFramePermissions": []
+}

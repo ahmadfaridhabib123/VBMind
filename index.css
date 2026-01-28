@@ -1,0 +1,420 @@
+/* VBMind Global Animations & Transitions */
+
+/* ============================================
+   GLOBAL THEME TRANSITION (Smooth Dark Mode)
+   ============================================ */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Disable transition on page load to prevent flash */
+.no-transition * {
+  transition: none !important;
+}
+
+/* ============================================
+   PAGE TRANSITIONS (Fade & Slide Up)
+   ============================================ */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.page-enter {
+  animation: pageEnter 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.page-fade-in {
+  animation: pageFadeIn 200ms ease-out forwards;
+}
+
+/* ============================================
+   STAGGERED LIST ANIMATION (Cards)
+   ============================================ */
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-item {
+  opacity: 0;
+  animation: staggerIn 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0ms; }
+.stagger-item:nth-child(2) { animation-delay: 50ms; }
+.stagger-item:nth-child(3) { animation-delay: 100ms; }
+.stagger-item:nth-child(4) { animation-delay: 150ms; }
+.stagger-item:nth-child(5) { animation-delay: 200ms; }
+.stagger-item:nth-child(6) { animation-delay: 250ms; }
+.stagger-item:nth-child(7) { animation-delay: 300ms; }
+.stagger-item:nth-child(8) { animation-delay: 350ms; }
+.stagger-item:nth-child(9) { animation-delay: 400ms; }
+.stagger-item:nth-child(10) { animation-delay: 450ms; }
+
+/* ============================================
+   NAVBAR GLOW & EFFECTS
+   ============================================ */
+.nav-glow-active {
+  box-shadow: 0 0 20px rgba(0, 204, 255, 0.4),
+              0 0 40px rgba(0, 204, 255, 0.2),
+              inset 0 0 10px rgba(0, 204, 255, 0.1);
+}
+
+.dark .nav-glow-active {
+  box-shadow: 0 0 25px rgba(0, 204, 255, 0.5),
+              0 0 50px rgba(0, 204, 255, 0.25),
+              inset 0 0 15px rgba(0, 204, 255, 0.15);
+}
+
+/* Icon bounce animation on active */
+@keyframes iconBounce {
+  0%, 100% { transform: scale(1.1); }
+  50% { transform: scale(1.15); }
+}
+
+.nav-icon-active {
+  animation: iconBounce 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transform: scale(1.1);
+}
+
+/* Tap press effect */
+.nav-tap-press {
+  transform: scale(0.92) !important;
+  transition: transform 100ms ease-out !important;
+}
+
+/* Floating indicator animation */
+@keyframes indicatorSlide {
+  from {
+    opacity: 0.5;
+    transform: scaleX(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.nav-indicator {
+  animation: indicatorSlide 250ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ============================================
+   CARD FLIP ANIMATION (Study Mode)
+   ============================================ */
+.flip-card-container {
+  perspective: 1000px;
+}
+
+.flip-card {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Card slide transition */
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes cardSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.95);
+  }
+}
+
+.card-enter {
+  animation: cardSlideIn 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.card-exit {
+  animation: cardSlideOut 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ============================================
+   BUTTON PRESS EFFECTS
+   ============================================ */
+.btn-press {
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* ============================================
+   MODAL ANIMATIONS
+   ============================================ */
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalContentIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-backdrop {
+  animation: modalBackdropIn 200ms ease-out forwards;
+}
+
+.modal-content {
+  animation: modalContentIn 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ============================================
+   NOTIFICATION TOAST ANIMATION
+   ============================================ */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ============================================
+   SHIMMER LOADING EFFECT
+   ============================================ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.3) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ============================================
+   HARDWARE ACCELERATION HINTS
+   ============================================ */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* ============================================
+   GLOW TEXT EFFECT
+   ============================================ */
+.text-glow {
+  text-shadow: 0 0 10px rgba(0, 204, 255, 0.5),
+               0 0 20px rgba(0, 204, 255, 0.3);
+}
+
+.dark .text-glow {
+  text-shadow: 0 0 15px rgba(0, 204, 255, 0.7),
+               0 0 30px rgba(0, 204, 255, 0.4);
+}
+
+/* ============================================
+   PULSE ANIMATION (for notifications)
+   ============================================ */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ============================================
+   SCALE HOVER EFFECT
+   ============================================ */
+.hover-scale {
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-scale:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   SWIPE CARD ANIMATIONS
+   ============================================ */
+.swipe-container {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+.swipe-content {
+  position: relative;
+  z-index: 1;
+  background: inherit;
+}
+
+.swipe-content.dragging {
+  transition: none !important;
+}
+
+@keyframes swipeDelete {
+  0% {
+    transform: translateX(-80px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.swipe-deleting {
+  animation: swipeDelete 300ms ease-out forwards;
+}
+
+/* ============================================
+   TOAST ANIMATIONS
+   ============================================ */
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.toast-container {
+  animation: toastSlideUp 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.toast-exit {
+  animation: toastSlideOut 200ms ease-out forwards;
+}
+
+/* ============================================
+   KATEX STYLING
+   ============================================ */
+.latex-inline {
+  display: inline;
+}
+
+.latex-inline .katex {
+  font-size: 1em;
+}
+
+.katex-display {
+  margin: 1em 0;
+}
+
+/* Dark mode KaTeX colors */
+.dark .katex {
+  color: inherit;
+}
+
+/* ============================================
+   SWIPE BACK INDICATOR
+   ============================================ */
+@keyframes swipeBackHint {
+  0%, 100% {
+    opacity: 0.5;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(10px);
+  }
+}
+
+.swipe-back-hint {
+  animation: swipeBackHint 2s ease-in-out infinite;
+}
+
+/* History card overlay */
+.history-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 204, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 10;
+}

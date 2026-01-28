@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VBMind</string>
+    <string name="title_activity_main">VBMind</string>
+    <string name="package_name">com.vbmind.app</string>
+    <string name="custom_url_scheme">com.vbmind.app</string>
+</resources>
